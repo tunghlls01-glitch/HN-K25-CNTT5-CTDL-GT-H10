@@ -41,8 +41,8 @@ class LinkedQueue:
         # HOAN_THIEN
         new_node = Node(value)
         if self.head is None:
-            self.head = None
-            self.tail = None
+            self.head = new_node
+            self.tail = new_node
         else:
             self.tail.next = new_node
             self.tail = new_node
@@ -70,4 +70,18 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        previous = None
+        current = self.head
+        while current is not None:
+            if current.value == value:
+                if previous is None:
+                    self.head = current.next
+                else:
+                    previous.next = current.next
+                if current is self.tail:
+                    self.tail = previous
+                self._size -= 1
+                return True
+            previous = current
+            current = current.next
+        return False

@@ -17,17 +17,19 @@ def test_roi_may_cuoi_hang():
     assert q.head.value == "A"
     assert q.tail.value == "B"
     assert q.to_list() == ["A", "B"]
-
+    q.enqueue("D")
+    assert q.size() == 3
+    assert q.tail.value == "D"
+    assert q.to_list() == ["A", "B", "D"]
 
 def test_roi_may_dau_hang():
     # HOAN_THIEN
     q = LinkedQueue()
     q.enqueue("A")
     q.enqueue("B")
-    q.enqueue("C")
     ket_qua = q.roi_hang("A")
     assert ket_qua is True
-    assert q.size() == 2
-    assert q.head.value == "B"
-    assert q.tail.value == "C"
-    assert q.to_list() == ["B", "C"]
+    assert q.size() == 1
+    assert q.to_list() == ["B"]
+    assert q.dequeue() == "B"
+    assert q.size() == 0
